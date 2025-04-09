@@ -185,9 +185,8 @@ It uses Nodes (**not to be confused with NodeJS, thus we use BaseNode in the cod
 
 It uses a mark-and-sweep garbage collection system, where unused variables will be marked and swept (freeing the memory allocated to unused variables). The garbage collector is executed when a memory allocation fails.
 
-In the case of structs and arrays, the memory for all the fields or elements **must be allocated all at once**. It cannot be allocated bit by bit due to the buddy memory allocation system, which will most likely result in fragmentation. Thus, in those case, we will have to get the total size, allocate all at once, and manually tweak each memory location.
-The diagram on the top shows the incorrect allocation, while the diagram at the bottom shows the correct allocation.
-<img width="747" alt="memory" src="https://github.com/user-attachments/assets/bd45dc99-9569-48aa-951e-f9fc76203fa8" />
+In the case of structs and arrays, the memory for all the fields or elements **must be allocated all at once**. It cannot be allocated bit by bit due to the buddy memory allocation system, which will most likely result in fragmentation. Thus, in those case, we will have to get the total size, allocate all at once, and manually tweak each memory location. The diagram on the top shows the incorrect allocation, while the diagram at the bottom shows the correct allocation.
+![image](https://github.com/user-attachments/assets/58df0527-1260-468e-8b97-86c7305afb65)
 
 In the case of structs, this should be the memory allocation:
 
