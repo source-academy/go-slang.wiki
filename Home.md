@@ -190,5 +190,6 @@ The diagram on the top shows the incorrect allocation, while the diagram at the 
 <img width="747" alt="memory" src="https://github.com/user-attachments/assets/bd45dc99-9569-48aa-951e-f9fc76203fa8" />
 
 In the case of structs, this should be the memory allocation:
+
 <img width="274" alt="struct memory" src="https://github.com/user-attachments/assets/298712b5-c2ee-4b8b-8aab-1fc2b3313a99" />
 
