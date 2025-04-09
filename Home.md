@@ -159,3 +159,36 @@ fmt.Println(b.Age) // returns 33
 fmt.Println(c.Name) // returns Jack
 fmt.Println(c.Age) // returns 40
 ```
+
+In the memory system, structs are represented as a StructNode with pointers pointing to its fields.
+<img width="493" alt="structnode" src="https://github.com/user-attachments/assets/bafae341-bae6-4474-a81a-7512a3ac44b9" />
+
+## Pointers
+Pointers are variables that store the address of other variables. In Go, we can obtain addresses of either variables or pointers, and indirect (also known as dereference in C) a pointer to get the value of the variable.
+
+To get the pointer, we use the ampersand (&) unary operator. To indirect a pointer, we use the star (*) unary operator.
+```go
+a := 3
+b := &a // pointer to a which stores address of a
+c := *b // indirect pointer b to get the value of a
+```
+In the case of arrays and structs, we can pass them into functions if functions require arguments of the pointer types instead of the array or struct. If the functions use pointer types as arguments, **the underlying array or struct will be mutable** (meaning it will also affect the original copy in the caller function). If it is not using a pointer type, then the underlying array or struct will be immutable (meaning it will only affect the copy in the callee function). When we use the dot operator on pointers to arrays or structs, **Go will automatically indirect them**, so there is no need to use the * unary operator to access the field or array element.
+
+Pointers are represented as a ReferenceNode, where it points to the variable it is pointing to.
+<img width="561" alt="pointer" src="https://github.com/user-attachments/assets/0585f788-39ec-47a4-8af5-abfcf4222871" />
+
+
+# Memory Management
+The memory system uses a Heap object and uses a buddy memory allocation system. This means that the memory block will be recursively halved until it cannot be halved further (halving causes it to be less than the required memory), then the whole chunk will be allocated.
+
+It uses Nodes (**not to be confused with NodeJS, thus we use BaseNode in the codebase**), which are basically pointers by themselves so that the runtime system can recognise which data type the variable is. As such, arrays and structs have their own ArrayNode and StructNode to be able to tell the difference between an array or struct and a primitive. (An ArrayNode or StructNode basically stores pointers to its children, which are the elements or fields).
+
+It uses a mark-and-sweep garbage collection system, where unused variables will be marked and swept (freeing the memory allocated to unused variables). The garbage collector is executed when a memory allocation fails.
+
+In the case of structs and arrays, the memory for all the fields or elements **must be allocated all at once**. It cannot be allocated bit by bit due to the buddy memory allocation system, which will most likely result in fragmentation. Thus, in those case, we will have to get the total size, allocate all at once, and manually tweak each memory location.
+The diagram on the top shows the incorrect allocation, while the diagram at the bottom shows the correct allocation.
+<img width="747" alt="memory" src="https://github.com/user-attachments/assets/bd45dc99-9569-48aa-951e-f9fc76203fa8" />
+
+In the case of structs, this should be the memory allocation:
+<img width="274" alt="struct memory" src="https://github.com/user-attachments/assets/298712b5-c2ee-4b8b-8aab-1fc2b3313a99" />
+
